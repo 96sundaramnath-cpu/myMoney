@@ -171,6 +171,8 @@ function showSecurity(mode,message=''){
  document.getElementById('confirmWrap').classList.toggle('hidden',!setup);
  submit.textContent=setup?'Create account':'Sign in';
  submit.disabled=false;
+ submit.classList.remove('hidden');
+ pass.placeholder=setup?'At least 12 characters':'';
  document.getElementById('securityError').textContent=message;
  document.getElementById('forgotPassphraseHelp').classList.add('hidden');
  pass.value='';
@@ -205,9 +207,24 @@ document.getElementById('forgotPassphraseButton').onclick=()=>{
  if(!help.classList.contains('hidden')) help.scrollIntoView({block:'nearest',behavior:'smooth'});
 };
 document.getElementById('securityRestoreButton').onclick=()=>{
- const pass=document.getElementById('securityPass').value;
+ const form=document.getElementById('securityForm');
+ const pass=document.getElementById('securityPass');
  const err=document.getElementById('securityError');
- if(pass.length<12){err.textContent='Enter the passphrase used for your encrypted backup first.';document.getElementById('securityPass').focus();return}
+ // In first-run setup, switch to a dedicated restore screen instead of
+ // requiring the user to create a new account or confirm a new passphrase.
+ if(form.dataset.mode==='setup'){
+  form.dataset.mode='restore';
+  document.getElementById('securityTitle').textContent='Restore MyMoney backup';
+  document.getElementById('securityDescription').textContent='Enter the original passphrase used to create your encrypted backup, then select the backup file.';
+  document.getElementById('securityPassLabel').textContent='Backup passphrase';
+  pass.value='';pass.placeholder='Enter your existing backup passphrase';pass.autocomplete='current-password';
+  document.getElementById('confirmWrap').classList.add('hidden');
+  document.getElementById('securitySubmit').classList.add('hidden');
+  document.getElementById('forgotPassphraseHelp').classList.add('hidden');
+  err.textContent='Enter your existing backup passphrase, then tap Restore encrypted backup again.';
+  pass.focus();return;
+ }
+ if(pass.value.length<12){err.textContent='Enter the passphrase used for your encrypted backup first.';pass.focus();return}
  document.getElementById('securityRestoreFile').click();
 };
 document.getElementById('securityRestoreFile').onchange=async e=>{
