@@ -187,7 +187,7 @@ function lockApp(){
  render();
  showSecurity('unlock');
 }
-function touchActivity(){if(!cryptoKey)return;lastActivity=Date.now();clearTimeout(lockTimer);lockTimer=setTimeout(()=>{if(Date.now()-lastActivity>=120000)lockApp()},120000)}
+function touchActivity(){if(!cryptoKey)return;lastActivity=Date.now();clearTimeout(lockTimer);lockTimer=setTimeout(()=>{if(Date.now()-lastActivity>=1800000)lockApp()},1800000)}
 async function initializeSecurity(){if(!crypto.subtle){showSecurity('setup','This browser does not support the required encryption. Open MyMoney in Safari on a supported iPhone.');document.getElementById('securitySubmit').disabled=true;return}const saved=localStorage.getItem(KEY);showSecurity(saved?'unlock':'setup');}
 document.getElementById('showSecurityPassword').onchange=e=>{
  const type=e.target.checked?'text':'password';
@@ -235,7 +235,7 @@ document.getElementById('securityForm').onsubmit=async e=>{
   btn.textContent=mode==='setup'?'Encrypt and open MyMoney':'Unlock';
  }
 };
-document.getElementById('lockApp').onclick=lockApp;['pointerdown','keydown','touchstart'].forEach(evt=>document.addEventListener(evt,touchActivity,{passive:true}));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cryptoKey){if(Date.now()-lastActivity>=120000)lockApp();else touchActivity()}});
+document.getElementById('lockApp').onclick=lockApp;['pointerdown','keydown','touchstart'].forEach(evt=>document.addEventListener(evt,touchActivity,{passive:true}));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cryptoKey){if(Date.now()-lastActivity>=1800000)lockApp();else touchActivity()}});
 const cats={expense:['Food','Groceries','Rent','Utilities','Travel','Shopping','Healthcare','Entertainment','Education','EMI interest','Other'],income:['Salary','Freelance','Business','Interest','Gift','Other']};
 const icons={Food:'🍽️',Groceries:'🛒',Rent:'🏠',Utilities:'💡',Travel:'🚕',Shopping:'🛍️',Healthcare:'🩺',Entertainment:'🎬',Education:'📚','EMI interest':'🏦',Salary:'💼',Freelance:'🧑‍💻',Business:'🏪',Interest:'📈',Gift:'🎁',Other:'•'};
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
@@ -298,7 +298,7 @@ document.getElementById('addLoan').onclick=()=>simpleModal('Add loan',`${field('
 document.getElementById('addDaily').onclick=()=>{openTxn();document.getElementById('txnType').value='expense';fillCats('expense');document.getElementById('txnDesc').focus()};
 
 // Download helper for encrypted backup export.
-function download(filename, content, mimeType='application/octet-stream'){
+window.downloadBackupFile = function(filename, content, mimeType='application/octet-stream'){
  const blob=new Blob([content],{type:mimeType});
  const url=URL.createObjectURL(blob);
  const link=document.createElement('a');
@@ -309,7 +309,7 @@ function download(filename, content, mimeType='application/octet-stream'){
  link.remove();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-document.getElementById('exportCsv').onclick=async()=>{try{await saveQueue;const backup=localStorage.getItem(KEY);if(!backup)throw new Error('No encrypted data is available yet.');download('mymoney-encrypted-backup.json',backup,'application/json')}catch(e){alert(e.message||'Backup failed.')}};
+document.getElementById('exportCsv').onclick=async()=>{try{await saveQueue;const backup=localStorage.getItem(KEY);if(!backup)throw new Error('No encrypted data is available yet.');window.downloadBackupFile('mymoney-encrypted-backup.json',backup,'application/json')}catch(e){alert(e.message||'Backup failed.')}};
 document.getElementById('importCsv').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{await saveQueue;const envelope=JSON.parse(await file.text());const pass=prompt('Enter the passphrase used for this encrypted backup:');if(pass===null)return;const opened=await decryptEnvelope(envelope,pass);if(!confirm('Restore this backup? It will replace the current MyMoney records on this device.'))return;cryptoKey=opened.key;state=normalizeState(opened.data);window.__mymoneySalt=envelope.salt;localStorage.setItem(KEY,JSON.stringify(envelope));activateApp();alert('Encrypted backup restored.')}catch(err){alert('Backup could not be restored. Check the file and passphrase.')}finally{e.target.value=''}};
 initializeSecurity();
 </script>
