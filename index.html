@@ -298,7 +298,7 @@ document.getElementById('addLoan').onclick=()=>simpleModal('Add loan',`${field('
 document.getElementById('addDaily').onclick=()=>{openTxn();document.getElementById('txnType').value='expense';fillCats('expense');document.getElementById('txnDesc').focus()};
 
 // Download helper for encrypted backup export (Safari/iPhone compatible).
-async function download(filename, content, mimeType='application/json') {
+async function downloadBackupFile(filename, content, mimeType='application/json') {
   const blob = new Blob([content], {type:mimeType});
   const file = new File([blob], filename, {type:mimeType});
   // iOS Safari often handles files more reliably through the native share sheet.
@@ -316,7 +316,8 @@ async function download(filename, content, mimeType='application/json') {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
-window.downloadBackupFile = download;
+window.downloadBackupFile = downloadBackupFile;
+window.download = downloadBackupFile;
 document.getElementById('exportCsv').onclick = async () => {
   const button = document.getElementById('exportCsv');
   const oldText = button.textContent;
@@ -326,7 +327,7 @@ document.getElementById('exportCsv').onclick = async () => {
     if (!backup) throw new Error('No encrypted data is available yet.');
     button.disabled = true;
     button.textContent = 'Preparing backup…';
-    await download('mymoney-encrypted-backup.json', backup, 'application/json');
+    await window.downloadBackupFile('mymoney-encrypted-backup.json', backup, 'application/json');
   } catch (e) {
     if (e && e.name === 'AbortError') return;
     alert(e.message || 'Backup failed. Please try again.');
