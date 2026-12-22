@@ -297,6 +297,18 @@ document.getElementById('addCard').onclick=()=>simpleModal('Add credit card',`${
 document.getElementById('addLoan').onclick=()=>simpleModal('Add loan',`${field('name','Loan name')}${field('lender','Lender')}${field('outstanding','Current outstanding principal (₹)','number')}${field('emi','Monthly EMI (₹)','number')}${field('rate','Interest rate (%)','number')}<div class="field"><label>Remaining instalments</label><input name="remainingMonths" type="number" min="0"></div><div class="field"><label>Next EMI date</label><input name="nextDate" type="date"></div>`,f=>state.loans.push({id:crypto.randomUUID(),name:f.get('name'),lender:f.get('lender'),outstanding:Number(f.get('outstanding')),emi:Number(f.get('emi')),rate:Number(f.get('rate')||0),remainingMonths:Number(f.get('remainingMonths')||0),nextDate:f.get('nextDate')}));
 document.getElementById('addDaily').onclick=()=>{openTxn();document.getElementById('txnType').value='expense';fillCats('expense');document.getElementById('txnDesc').focus()};
 
+// Download helper for encrypted backup export.
+function download(filename, content, mimeType='application/octet-stream'){
+ const blob=new Blob([content],{type:mimeType});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement('a');
+ link.href=url;
+ link.download=filename;
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 document.getElementById('exportCsv').onclick=async()=>{try{await saveQueue;const backup=localStorage.getItem(KEY);if(!backup)throw new Error('No encrypted data is available yet.');download('mymoney-encrypted-backup.json',backup,'application/json')}catch(e){alert(e.message||'Backup failed.')}};
 document.getElementById('importCsv').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{await saveQueue;const envelope=JSON.parse(await file.text());const pass=prompt('Enter the passphrase used for this encrypted backup:');if(pass===null)return;const opened=await decryptEnvelope(envelope,pass);if(!confirm('Restore this backup? It will replace the current MyMoney records on this device.'))return;cryptoKey=opened.key;state=normalizeState(opened.data);window.__mymoneySalt=envelope.salt;localStorage.setItem(KEY,JSON.stringify(envelope));activateApp();alert('Encrypted backup restored.')}catch(err){alert('Backup could not be restored. Check the file and passphrase.')}finally{e.target.value=''}};
 initializeSecurity();
