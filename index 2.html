@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7f8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="MyMoney">
+<title>MyMoney — Personal Finance</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="MyMoney">
+<style>
+:root{--bg:#f5f7f8;--surface:#fff;--ink:#172321;--muted:#71807c;--line:#e6ece9;--green:#147d64;--green2:#e6f4ef;--red:#c55353;--red2:#fff0ef;--amber:#b77b20;--shadow:0 8px 28px rgba(25,48,41,.055);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:240px 1fr}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column;gap:26px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px;font-size:19px;font-weight:750;letter-spacing:-.5px}.brandmark{width:34px;height:34px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-weight:800}
+.navlabel{padding:0 11px;color:#9aa6a2;font-size:10px;font-weight:750;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:7px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#687671;text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button.active,.nav button:hover{background:var(--green2);color:var(--green)}.nav .ico{width:19px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;padding:13px;background:#f7faf8;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:12px}
+main{padding:28px clamp(18px,3.2vw,48px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--muted);font-size:12px}.heading{font-size:27px;letter-spacing:-.8px;margin:3px 0 0}.top-actions{display:flex;align-items:center;gap:10px}.month-select,.btn,.search,.field input,.field select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink)}.btn{font-weight:650}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn.ghost{background:white}.btn.danger{color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow)}.stat-label{color:var(--muted);font-size:12px;font-weight:600}.stat-value{font-size:25px;font-weight:750;letter-spacing:-.7px;margin:9px 0 3px}.stat-foot{font-size:11px;color:var(--muted)}.stat-icon{float:right;width:34px;height:34px;border-radius:11px;background:#f1f6f3;display:grid;place-items:center}.green{color:var(--green)}.red{color:var(--red)}.content{grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr);align-items:start}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.section-title{font-size:15px;font-weight:750}.section-sub{font-size:11px;color:var(--muted);margin-top:3px}.bar-list{display:grid;gap:15px}.bar-row{display:grid;grid-template-columns:105px 1fr auto;align-items:center;gap:10px;font-size:12px}.track{height:8px;background:#edf1ef;border-radius:10px;overflow:hidden}.fill{height:100%;background:#4b9b83;border-radius:10px}.bar-amt{font-weight:650;font-variant-numeric:tabular-nums}.budget-note{font-size:12px;color:var(--muted);margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}.tx-list{display:grid}.tx{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #f0f3f1}.tx:last-child{border-bottom:0}.txicon{width:36px;height:36px;border-radius:12px;background:#f1f5f3;display:grid;place-items:center}.txname{font-weight:650;font-size:13px}.txmeta{font-size:11px;color:var(--muted);margin-top:2px}.txamount{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.txactions{display:flex;gap:5px;justify-content:flex-end;margin-top:4px}.linkbtn{border:0;background:transparent;color:var(--muted);font-size:10px;padding:1px 3px}.lower{margin-top:16px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.search{min-width:180px}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:620px}.table th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px;padding:11px 9px;border-bottom:1px solid var(--line)}.table td{padding:13px 9px;border-bottom:1px solid #f0f3f1;font-size:12px}.table tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#f0f4f2;color:#60716a;font-size:10px;font-weight:650}.empty{text-align:center;padding:28px;color:var(--muted);font-size:12px}.muted{color:var(--muted)}.hidden{display:none!important}.security-screen{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:20px}.security-card{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}.security-card h2{margin:0 0 8px}.security-card p{color:var(--muted);font-size:13px}.security-card input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px}.security-error{color:var(--red);font-size:12px;min-height:18px}.security-screen .btn{margin-top:8px}.security-show{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--muted);font-size:12px}.security-show input{width:16px;height:16px;margin:0;accent-color:var(--green)}
+.modalback{position:fixed;inset:0;background:rgba(17,32,27,.38);display:grid;place-items:center;padding:16px;z-index:5}.modal{background:#fff;width:min(510px,100%);border-radius:20px;padding:23px;box-shadow:0 24px 80px #10231e30;max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{font-size:19px;margin:0}.close{border:0;background:#f2f5f3;border-radius:9px;width:32px;height:32px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted);font-weight:650}.field input,.field select{width:100%;padding:11px}.formactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{padding:12px 14px;background:#f0f7f4;border:1px solid #dcece5;border-radius:12px;color:#4d6e61;font-size:11px;margin-top:16px}.page{display:none}.page.active{display:block}.hero-empty{padding:34px;text-align:center;color:var(--muted)}.footer{font-size:10px;color:#99a49f;text-align:center;margin:24px 0 8px}.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}.metric{padding:14px;border:1px solid var(--line);border-radius:13px;background:#fbfdfc}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:20px;margin-top:5px}.inline-form{display:flex;gap:8px;flex-wrap:wrap}.inline-form input,.inline-form select{min-width:0;flex:1}.checkrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.checkrow input{width:18px;height:18px;accent-color:var(--green)}.checkrow .grow{flex:1}.subtlebox{background:#f6faf8;border:1px solid var(--line);border-radius:13px;padding:14px}.tag{font-size:10px;padding:4px 7px;border-radius:8px;background:#eef5f1;color:var(--green)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:3;border-right:0;border-bottom:1px solid var(--line);padding:10px 13px;gap:10px}.brand{padding:0 4px}.navlabel,.sidebottom{display:none}.nav{display:flex;overflow:auto;gap:3px}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav .ico{display:none}main{padding:20px 14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.content{grid-template-columns:1fr}.topbar{margin-bottom:19px}.heading{font-size:23px}}
+@media(max-width:480px){.metric-grid{grid-template-columns:1fr 1fr}.top-actions .month-select{max-width:130px}.top-actions .btn{padding:9px;font-size:11px}.stats{gap:9px}.card{padding:14px}.stat-value{font-size:21px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.bar-row{grid-template-columns:82px 1fr auto}.search{min-width:140px;flex:1}}
+</style>
+</head>
+<body>
+<div class="security-screen" id="securityScreen">
+  <form class="security-card" id="securityForm">
+    <div class="brand" style="padding:0;margin-bottom:18px"><div class="brandmark">M</div> MyMoney</div>
+    <h2 id="securityTitle">Protect your money data</h2>
+    <p id="securityDescription">Create a strong passphrase. Your financial records will be encrypted on this device and will not be sent to a server.</p>
+    <label for="securityPass" id="securityPassLabel">Create passphrase</label>
+    <input id="securityPass" type="password" autocomplete="new-password" minlength="12" required placeholder="At least 12 characters">
+    <label class="security-show"><input id="showSecurityPassword" type="checkbox"> Show password</label>
+    <div id="confirmWrap"><label for="securityConfirm">Confirm passphrase</label><input id="securityConfirm" type="password" autocomplete="new-password" minlength="12" placeholder="Enter it again"></div>
+    <div class="security-error" id="securityError" role="alert"></div>
+    <button class="btn primary" id="securitySubmit" type="submit" style="width:100%">Encrypt and open MyMoney</button>
+    <p style="font-size:11px;margin-top:14px">If you forget your passphrase, your encrypted records cannot be recovered. Keep an encrypted backup somewhere safe.</p>
+  </form>
+</div>
+<div class="app" id="appShell" style="display:none">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">M</div> MyMoney</div>
+  <div><div class="navlabel">Workspace</div><nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Overview</button>
+    <button data-page="daily"><span class="ico">₹</span>Daily expenses</button>
+    <button data-page="monthly"><span class="ico">◷</span>Monthly plan</button>
+    <button data-page="transactions"><span class="ico">↕</span>Transactions</button>
+  </nav></div>
+  <div><div class="navlabel">Manage</div><nav class="nav">
+    <button data-page="cards"><span class="ico">▣</span>Credit cards</button>
+    <button data-page="loans"><span class="ico">▤</span>Loans</button>
+    <button data-page="goals"><span class="ico">◎</span>Savings goals</button>
+    <button data-page="budgets"><span class="ico">◴</span>Category budgets</button>
+    <button data-page="accounts"><span class="ico">◫</span>Accounts</button>
+  </nav></div>
+  <div class="sidebottom"><strong>Private by design</strong><br>Your entries are saved in this browser on this device. Export a backup regularly.</div>
+</aside>
+<main>
+  <div class="topbar"><div><div class="eyebrow">PERSONAL FINANCE</div><h1 class="heading" id="pageTitle">Overview</h1></div><div class="top-actions"><select class="month-select" id="monthPicker" aria-label="Select month"></select><button class="btn" id="lockApp">Lock</button><button class="btn primary" id="addTop">＋ Add transaction</button></div></div>
+  <section class="page active" id="page-dashboard">
+    <div class="grid stats">
+      <div class="card"><span class="stat-icon">↗</span><div class="stat-label">Income</div><div class="stat-value" id="incomeVal">₹0</div><div class="stat-foot">For selected month</div></div>
+      <div class="card"><span class="stat-icon">↘</span><div class="stat-label">Expenses</div><div class="stat-value" id="expenseVal">₹0</div><div class="stat-foot">For selected month</div></div>
+      <div class="card"><span class="stat-icon">◉</span><div class="stat-label">Net cash flow</div><div class="stat-value" id="cashVal">₹0</div><div class="stat-foot">Income minus expenses</div></div>
+      <div class="card"><span class="stat-icon">◎</span><div class="stat-label">Savings rate</div><div class="stat-value" id="rateVal">0%</div><div class="stat-foot">Based on recorded cash flow</div></div>
+    </div>
+    <div class="grid content">
+      <div class="card"><div class="section-head"><div><div class="section-title">Spending by category</div><div class="section-sub">Where your money went this month</div></div><button class="btn small ghost" data-goto="budgets">View budgets</button></div><div class="bar-list" id="categoryBars"></div><div class="budget-note" id="categoryNote">Add an expense to see your category breakdown.</div></div>
+      <div class="card"><div class="section-head"><div><div class="section-title">Recent transactions</div><div class="section-sub">Your latest activity</div></div><button class="btn small ghost" data-goto="transactions">See all</button></div><div class="tx-list" id="recentList"></div></div>
+    </div>
+    <div class="grid stats lower">
+      <div class="card"><div class="stat-label">Credit card outstanding</div><div class="stat-value" id="dashCardTotal">₹0</div><div class="stat-foot" id="dashCardCount">No cards added</div></div>
+      <div class="card"><div class="stat-label">Loan repayment pending</div><div class="stat-value" id="dashLoanTotal">₹0</div><div class="stat-foot" id="dashLoanCount">No loans added</div></div>
+      <div class="card"><div class="stat-label">Daily budget left</div><div class="stat-value" id="dashDailyLeft">₹0</div><div class="stat-foot">Based on your monthly plan</div></div>
+    </div>
+    <div class="card lower"><div class="section-head"><div><div class="section-title">Monthly cash flow</div><div class="section-sub">Income and expenses over the last six months</div></div></div><div id="flowChart"></div></div>
+  </section>
+  <section class="page" id="page-daily">
+    <div class="card">
+      <div class="section-head"><div><div class="section-title">Daily spending</div><div class="section-sub">Quickly record everyday expenses and monitor today's limit</div></div><button class="btn primary" id="addDaily">＋ Add expense</button></div>
+      <div class="metric-grid">
+        <div class="metric"><small>Today's spending</small><strong id="todaySpent">₹0</strong></div>
+        <div class="metric"><small>Today's budget</small><strong id="todayBudget">₹0</strong></div>
+        <div class="metric"><small>Over / under today</small><strong id="todayVariance">₹0</strong></div>
+      </div>
+      <div class="subtlebox" style="margin-bottom:14px"><div class="section-sub">Revised daily allowance for the remaining days</div><div class="stat-value green" id="revisedDaily">₹0</div><div class="section-sub" id="dailyExplanation">Set your salary and savings target in Monthly plan.</div></div>
+      <div class="section-head"><div><div class="section-title">This month's daily expenses</div><div class="section-sub">All expenses recorded for the selected month</div></div></div>
+      <div id="dailyList" class="tx-list"></div>
+    </div>
+  </section>
+  <section class="page" id="page-monthly">
+    <div class="card">
+      <div class="section-head"><div><div class="section-title">Monthly salary & spending plan</div><div class="section-sub">Salary carries forward from the previous month; you can edit it any time</div></div></div>
+      <div class="metric-grid">
+        <div class="metric"><small>Salary for this month</small><strong id="planSalary">₹0</strong></div>
+        <div class="metric"><small>Reserved fixed expenses</small><strong id="planReserved">₹0</strong></div>
+        <div class="metric"><small>Savings target</small><strong id="planSavings">₹0</strong></div>
+      </div>
+      <form id="salaryForm" class="inline-form"><input id="salaryInput" type="number" min="0" step="0.01" placeholder="Monthly salary (₹)" required><button class="btn primary">Save salary</button></form>
+      <div class="section-head" style="margin-top:24px"><div><div class="section-title">Fixed expenses</div><div class="section-sub">Tick to reserve money. Mark paid separately when payment is made.</div></div><button class="btn" id="addFixed">＋ Add fixed expense</button></div>
+      <div id="fixedList"></div>
+      <div class="section-head" style="margin-top:24px"><div><div class="section-title">Savings target for this month</div><div class="section-sub">This amount is set aside before calculating your daily spending allowance</div></div></div>
+      <form id="savingsTargetForm" class="inline-form"><input id="savingsTargetInput" type="number" min="0" step="0.01" placeholder="Monthly savings target (₹)" required><button class="btn primary">Save target</button></form>
+      <div class="subtlebox" style="margin-top:18px"><div class="section-sub">Available for variable spending</div><div class="stat-value green" id="planAvailable">₹0</div><div class="section-sub" id="planDailyText"></div></div>
+    </div>
+  </section>
+  <section class="page" id="page-cards">
+    <div class="card"><div class="section-head"><div><div class="section-title">Credit cards</div><div class="section-sub">Add multiple cards and see their combined outstanding on Overview</div></div><button class="btn primary" id="addCard">＋ Add card</button></div><div id="cardList"></div><div class="notice">Card purchases are recorded as expenses. Card bill payments reduce card outstanding and are not counted as a second expense. In this prototype, record card purchases using the Credit card payment method and select the card.</div></div>
+  </section>
+  <section class="page" id="page-loans">
+    <div class="card"><div class="section-head"><div><div class="section-title">Loans & repayments</div><div class="section-sub">Track outstanding principal, EMI commitments and repayments</div></div><button class="btn primary" id="addLoan">＋ Add loan</button></div><div class="metric-grid"><div class="metric"><small>Total principal pending</small><strong id="loanPending">₹0</strong></div><div class="metric"><small>Total monthly EMI</small><strong id="loanEmiTotal">₹0</strong></div><div class="metric"><small>Loans tracked</small><strong id="loanCount">0</strong></div></div><div id="loanList"></div><div class="notice">Enter the current outstanding principal when adding a loan. When you make a repayment, enter the principal portion to reduce the pending balance. Interest is tracked separately as an expense.</div></div>
+  </section>
+  <section class="page" id="page-transactions">
+    <div class="card"><div class="section-head"><div><div class="section-title">All transactions</div><div class="section-sub">Add, search, edit or remove your records</div></div><button class="btn primary" id="addTxn">＋ Add transaction</button></div><div class="toolbar"><input class="search" id="searchTxn" placeholder="Search description or category…"><select class="month-select" id="typeFilter"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select><button class="btn" id="exportCsv">Download encrypted backup</button><label class="btn" for="importCsv">Restore backup</label><input id="importCsv" type="file" accept="application/json,.json" class="hidden"></div><div class="tablewrap" style="margin-top:14px"><table class="table"><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Account</th><th>Type</th><th style="text-align:right">Amount</th><th></th></tr></thead><tbody id="txnRows"></tbody></table></div><div class="empty hidden" id="txnEmpty">No transactions found. Add your first transaction.</div></div>
+  </section>
+  <section class="page" id="page-budgets">
+    <div class="card"><div class="section-head"><div><div class="section-title">Monthly budgets</div><div class="section-sub">Set category spending limits for the selected month</div></div><button class="btn primary" id="addBudget">＋ Set budget</button></div><div id="budgetList"></div></div>
+  </section>
+  <section class="page" id="page-goals">
+    <div class="card"><div class="section-head"><div><div class="section-title">Savings goals</div><div class="section-sub">Track the things you're saving for</div></div><button class="btn primary" id="addGoal">＋ Add goal</button></div><div id="goalList"></div></div>
+  </section>
+  <section class="page" id="page-accounts">
+    <div class="card"><div class="section-head"><div><div class="section-title">Accounts</div><div class="section-sub">Track the places you hold money</div></div><button class="btn primary" id="addAccount">＋ Add account</button></div><div id="accountList"></div><div class="notice">This first version records balances and transactions locally. It does not connect to banks or move money.</div></div>
+  </section>
+  <div class="footer">MyMoney · Your finances, clearly. · Data stored locally in this browser.</div>
+</main>
+</div>
+<div class="modalback hidden" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle">Add transaction</h2><button class="close" id="closeModal" aria-label="Close">✕</button></div><form id="txnForm"><input type="hidden" id="txnId"><div class="formgrid">
+<div class="field"><label for="txnType">Type</label><select id="txnType"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+<div class="field"><label for="txnAmount">Amount (₹)</label><input id="txnAmount" type="number" min="0.01" step="0.01" required placeholder="e.g. 850"></div>
+<div class="field full"><label for="txnDesc">Description</label><input id="txnDesc" maxlength="100" required placeholder="e.g. Grocery shopping"></div>
+<div class="field"><label for="txnCategory">Category</label><select id="txnCategory"></select></div>
+<div class="field"><label for="txnDate">Date</label><input id="txnDate" type="date" required></div>
+<div class="field"><label for="txnAccount">Account</label><select id="txnAccount"></select></div>
+<div class="field"><label for="txnMethod">Payment method</label><select id="txnMethod"><option>UPI</option><option>Debit card</option><option>Credit card</option><option>Bank transfer</option><option>Cash</option><option>Other</option></select></div>
+<div class="field hidden" id="txnCardWrap"><label for="txnCard">Credit card</label><select id="txnCard"></select></div>
+<div class="field full"><label for="txnNotes">Notes (optional)</label><input id="txnNotes" maxlength="250" placeholder="Add a note"></div>
+</div><div class="formactions"><button type="button" class="btn" id="cancelModal">Cancel</button><button type="submit" class="btn primary">Save transaction</button></div></form></div></div>
+<div class="modalback hidden" id="simpleBack"><div class="modal" role="dialog" aria-modal="true"><div class="modalhead"><h2 id="simpleTitle">Add item</h2><button class="close" id="closeSimple">✕</button></div><form id="simpleForm"><div id="simpleFields" class="formgrid"></div><div class="formactions"><button type="button" class="btn" id="cancelSimple">Cancel</button><button class="btn primary">Save</button></div></form></div></div>
+<script>
+const KEY='mymoney_secure_v2';
+const LEGACY_KEY='mymoney_local_v1';
+const PBKDF2_ITERATIONS=310000;
+let cryptoKey=null, saveQueue=Promise.resolve(), lastActivity=Date.now(), lockTimer=null;
+const defaultState={transactions:[],budgets:[],goals:[],accounts:[{id:'cash',name:'Cash',type:'Cash'},{id:'bank',name:'Main bank account',type:'Bank account'}],cards:[],loans:[],fixedExpenses:[],monthlyPlans:{}};
+let state=structuredClone(defaultState);
+function normalizeState(data){let x={...structuredClone(defaultState),...(data||{})};x.transactions=x.transactions||[];x.budgets=x.budgets||[];x.goals=x.goals||[];x.accounts=x.accounts||[];x.cards=x.cards||[];x.loans=x.loans||[];x.fixedExpenses=x.fixedExpenses||[];x.monthlyPlans=x.monthlyPlans||{};return x}
+function save(){if(!cryptoKey)return;const snapshot=JSON.stringify(state),key=cryptoKey;saveQueue=saveQueue.then(async()=>{const encrypted=await encryptText(snapshot,key);localStorage.setItem(KEY,JSON.stringify(encrypted));}).catch(err=>{console.error('Secure save failed',err);alert('Could not securely save your changes. Please keep MyMoney open and try again.');});render()}
+async function deriveKey(passphrase,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(passphrase),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:PBKDF2_ITERATIONS,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encryptText(plain,key){const iv=crypto.getRandomValues(new Uint8Array(12));const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(plain));return {version:2,algorithm:'AES-GCM',kdf:'PBKDF2-SHA-256',iterations:PBKDF2_ITERATIONS,salt:window.__mymoneySalt,iv:b64(iv),ciphertext:b64(new Uint8Array(bytes))}}
+function b64(bytes){let s='';for(let i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s)}
+function unb64(value){return Uint8Array.from(atob(value),c=>c.charCodeAt(0))}
+async function decryptEnvelope(envelope,passphrase){if(!envelope||envelope.version!==2||envelope.algorithm!=='AES-GCM'||envelope.kdf!=='PBKDF2-SHA-256')throw new Error('Unsupported backup format.');const salt=unb64(envelope.salt),iv=unb64(envelope.iv);if(envelope.iterations!==PBKDF2_ITERATIONS)throw new Error('This backup uses an unsupported encryption version.');const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(passphrase),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:envelope.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,unb64(envelope.ciphertext));return {key,data:JSON.parse(new TextDecoder().decode(plain))}}
+function showSecurity(mode,message=''){
+ const setup=mode==='setup';
+ const pass=document.getElementById('securityPass');
+ const confirmPass=document.getElementById('securityConfirm');
+ const submit=document.getElementById('securitySubmit');
+ document.getElementById('securityTitle').textContent=setup?'Protect your money data':'Unlock MyMoney';
+ document.getElementById('securityDescription').textContent=setup?'Create a strong passphrase. Your financial records will be encrypted on this device and will not be sent to a server.':'Enter your passphrase to decrypt your records on this device.';
+ document.getElementById('securityPassLabel').textContent=setup?'Create passphrase':'Passphrase';
+ pass.autocomplete=setup?'new-password':'current-password';
+ pass.type='password';
+ confirmPass.type='password';
+ confirmPass.required=setup;
+ document.getElementById('showSecurityPassword').checked=false;
+ document.getElementById('confirmWrap').classList.toggle('hidden',!setup);
+ submit.textContent=setup?'Encrypt and open MyMoney':'Unlock';
+ submit.disabled=false;
+ document.getElementById('securityError').textContent=message;
+ pass.value='';
+ confirmPass.value='';
+ document.getElementById('securityForm').dataset.mode=mode;
+ document.getElementById('securityScreen').style.display='grid';
+ document.getElementById('appShell').style.display='none';
+}
+function activateApp(){document.getElementById('securityScreen').style.display='none';document.getElementById('appShell').style.display='grid';setupMonth();planForMonth();render();touchActivity()}
+function lockApp(){
+ if(!cryptoKey)return;
+ cryptoKey=null;
+ state=structuredClone(defaultState);
+ clearTimeout(lockTimer);
+ document.getElementById('modalBack').classList.add('hidden');
+ document.getElementById('simpleBack').classList.add('hidden');
+ document.getElementById('txnForm').reset();
+ document.getElementById('simpleForm').reset();
+ render();
+ showSecurity('unlock');
+}
+function touchActivity(){if(!cryptoKey)return;lastActivity=Date.now();clearTimeout(lockTimer);lockTimer=setTimeout(()=>{if(Date.now()-lastActivity>=120000)lockApp()},120000)}
+async function initializeSecurity(){if(!crypto.subtle){showSecurity('setup','This browser does not support the required encryption. Open MyMoney in Safari on a supported iPhone.');document.getElementById('securitySubmit').disabled=true;return}const saved=localStorage.getItem(KEY);showSecurity(saved?'unlock':'setup');}
+document.getElementById('showSecurityPassword').onchange=e=>{
+ const type=e.target.checked?'text':'password';
+ document.getElementById('securityPass').type=type;
+ document.getElementById('securityConfirm').type=type;
+};
+document.getElementById('securityForm').onsubmit=async e=>{
+ e.preventDefault();
+ const pass=document.getElementById('securityPass').value;
+ const mode=e.currentTarget.dataset.mode;
+ const err=document.getElementById('securityError');
+ const btn=document.getElementById('securitySubmit');
+ err.textContent='';
+ if(pass.length<12){err.textContent='Use at least 12 characters.';return}
+ if(mode==='setup'&&pass!==document.getElementById('securityConfirm').value){err.textContent='The passphrases do not match.';return}
+ btn.disabled=true;
+ btn.textContent=mode==='setup'?'Encrypting…':'Unlocking…';
+ try{
+  if(mode==='setup'){
+   const salt=crypto.getRandomValues(new Uint8Array(16));
+   window.__mymoneySalt=b64(salt);
+   cryptoKey=await deriveKey(pass,salt);
+   let initial=structuredClone(defaultState);
+   const legacy=localStorage.getItem(LEGACY_KEY);
+   if(legacy){try{initial=normalizeState(JSON.parse(legacy))}catch(_){throw new Error('Old local records could not be read. Nothing has been deleted.')}}
+   state=normalizeState(initial);
+   const envelope=await encryptText(JSON.stringify(state),cryptoKey);
+   localStorage.setItem(KEY,JSON.stringify(envelope));
+   if(legacy)localStorage.removeItem(LEGACY_KEY);
+  }else{
+   const stored=localStorage.getItem(KEY);
+   if(!stored)throw new Error('No encrypted MyMoney data was found on this device.');
+   const envelope=JSON.parse(stored);
+   const opened=await decryptEnvelope(envelope,pass);
+   cryptoKey=opened.key;
+   state=normalizeState(opened.data);
+   window.__mymoneySalt=envelope.salt;
+  }
+  activateApp();
+ }catch(ex){
+  cryptoKey=null;
+  err.textContent=ex.name==='OperationError'||ex.message==='The operation failed for an operation-specific reason'?'Incorrect passphrase or damaged data.':(ex.message||'Could not unlock MyMoney.');
+ }finally{
+  btn.disabled=false;
+  btn.textContent=mode==='setup'?'Encrypt and open MyMoney':'Unlock';
+ }
+};
+document.getElementById('lockApp').onclick=lockApp;['pointerdown','keydown','touchstart'].forEach(evt=>document.addEventListener(evt,touchActivity,{passive:true}));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cryptoKey){if(Date.now()-lastActivity>=120000)lockApp();else touchActivity()}});
+const cats={expense:['Food','Groceries','Rent','Utilities','Travel','Shopping','Healthcare','Entertainment','Education','EMI interest','Other'],income:['Salary','Freelance','Business','Interest','Gift','Other']};
+const icons={Food:'🍽️',Groceries:'🛒',Rent:'🏠',Utilities:'💡',Travel:'🚕',Shopping:'🛍️',Healthcare:'🩺',Entertainment:'🎬',Education:'📚','EMI interest':'🏦',Salary:'💼',Freelance:'🧑‍💻',Business:'🏪',Interest:'📈',Gift:'🎁',Other:'•'};
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const monthNow=()=>today().slice(0,7);
+let selectedMonth=monthNow();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=a=>a.reduce((x,y)=>x+Number(y.amount||0),0);
+function monthTx(){return state.transactions.filter(t=>t.date?.slice(0,7)===selectedMonth)}
+function categoryOptions(type,selected){return cats[type].map(c=>`<option ${c===selected?'selected':''}>${c}</option>`).join('')}
+function accountOptions(selected){return state.accounts.map(a=>`<option value="${esc(a.id)}" ${a.id===selected?'selected':''}>${esc(a.name)}</option>`).join('')}
+function setupMonth(){let el=document.getElementById('monthPicker');let d=new Date();let opts=[];for(let i=0;i<24;i++){let x=new Date(d.getFullYear(),d.getMonth()-i,1),v=x.toISOString().slice(0,7);opts.push(`<option value="${v}">${x.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</option>`)}el.innerHTML=opts.join('');el.value=selectedMonth;el.onchange=()=>{selectedMonth=el.value;render()}}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('pageTitle').textContent=({dashboard:'Overview',daily:'Daily expenses',monthly:'Monthly plan',transactions:'Transactions',cards:'Credit cards',loans:'Loans',budgets:'Category budgets',goals:'Savings goals',accounts:'Accounts'})[name]||'Overview';render();}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+function openTxn(t){document.getElementById('txnForm').reset();document.getElementById('txnId').value=t?.id||'';document.getElementById('modalTitle').textContent=t?'Edit transaction':'Add transaction';document.getElementById('txnType').value=t?.type||'expense';fillCats(t?.type||'expense',t?.category);document.getElementById('txnAmount').value=t?.amount??'';document.getElementById('txnDesc').value=t?.description||'';document.getElementById('txnDate').value=t?.date||today();document.getElementById('txnAccount').innerHTML=accountOptions(t?.accountId||state.accounts[0]?.id);document.getElementById('txnMethod').value=t?.method||'UPI';document.getElementById('txnCard').innerHTML=state.cards.map(c=>`<option value="${esc(c.id)}" ${c.id===t?.cardId?'selected':''}>${esc(c.name)}</option>`).join('');document.getElementById('txnCardWrap').classList.toggle('hidden',document.getElementById('txnMethod').value!=='Credit card');document.getElementById('txnNotes').value=t?.notes||'';document.getElementById('modalBack').classList.remove('hidden')}
+function fillCats(type,sel){document.getElementById('txnCategory').innerHTML=categoryOptions(type,sel)}
+document.getElementById('txnType').onchange=e=>fillCats(e.target.value);document.getElementById('txnMethod').onchange=e=>{document.getElementById('txnCardWrap').classList.toggle('hidden',e.target.value!=='Credit card');document.getElementById('txnCard').innerHTML=state.cards.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')};
+function closeTxn(){document.getElementById('modalBack').classList.add('hidden')}
+['closeModal','cancelModal'].forEach(id=>document.getElementById(id).onclick=closeTxn);
+document.getElementById('addTop').onclick=()=>openTxn();document.getElementById('addTxn').onclick=()=>openTxn();
+document.getElementById('txnForm').onsubmit=e=>{e.preventDefault();let id=document.getElementById('txnId').value;let t={id:id||crypto.randomUUID(),type:document.getElementById('txnType').value,amount:Number(document.getElementById('txnAmount').value),description:document.getElementById('txnDesc').value.trim(),category:document.getElementById('txnCategory').value,date:document.getElementById('txnDate').value,accountId:document.getElementById('txnAccount').value,method:document.getElementById('txnMethod').value,cardId:document.getElementById('txnMethod').value==='Credit card'?document.getElementById('txnCard').value:'',notes:document.getElementById('txnNotes').value.trim()};if(id)state.transactions=state.transactions.map(x=>x.id===id?t:x);else state.transactions.push(t);closeTxn();save()};
+function deleteTxn(id){if(confirm('Delete this transaction?')){state.transactions=state.transactions.filter(t=>t.id!==id);save()}}
+function render(){let tx=monthTx(),inc=sum(tx.filter(t=>t.type==='income')),exp=sum(tx.filter(t=>t.type==='expense')),net=inc-exp;document.getElementById('incomeVal').textContent=money(inc);document.getElementById('expenseVal').textContent=money(exp);let cv=document.getElementById('cashVal');cv.textContent=money(net);cv.className='stat-value '+(net<0?'red':'green');document.getElementById('rateVal').textContent=(inc?((net/inc)*100).toFixed(1):'0.0')+'%';
+let by={};tx.filter(t=>t.type==='expense').forEach(t=>by[t.category]=(by[t.category]||0)+Number(t.amount));let entries=Object.entries(by).sort((a,b)=>b[1]-a[1]);let max=entries[0]?.[1]||1;document.getElementById('categoryBars').innerHTML=entries.length?entries.slice(0,8).map(([c,v])=>`<div class="bar-row"><span>${esc(c)}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><span class="bar-amt">${money(v)}</span></div>`).join(''):'<div class="empty">No expenses recorded for this month yet.</div>';document.getElementById('categoryNote').textContent=entries.length?`${entries.length} spending ${entries.length===1?'category':'categories'} · Total ${money(exp)}`:'Add an expense to see your category breakdown.';
+let recent=[...tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);document.getElementById('recentList').innerHTML=recent.length?recent.map(t=>`<div class="tx"><div class="txicon">${icons[t.category]||'•'}</div><div><div class="txname">${esc(t.description)}</div><div class="txmeta">${esc(t.category)} · ${new Date(t.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</div></div><div class="txamount ${t.type==='income'?'green':''}">${t.type==='income'?'+':'−'}${money(t.amount)}</div></div>`).join(''):'<div class="empty">Your recent transactions will appear here.</div>';
+renderTable();renderBudgets();renderGoals();renderAccounts();renderFlow();renderCards();renderLoans();renderMonthly();renderDaily();let cardTotal=state.cards.reduce((s,c)=>s+cardOutstanding(c.id),0),loanTotal=state.loans.reduce((s,l)=>s+Number(l.outstanding||0),0);document.getElementById('dashCardTotal').textContent=money(cardTotal);document.getElementById('dashCardCount').textContent=state.cards.length+' card(s) tracked';document.getElementById('dashLoanTotal').textContent=money(loanTotal);document.getElementById('dashLoanCount').textContent=state.loans.length+' loan(s) tracked';document.getElementById('dashDailyLeft').textContent=money(monthPlanNumbers().revisedDaily);}
+function renderTable(){let q=(document.getElementById('searchTxn').value||'').toLowerCase(),typ=document.getElementById('typeFilter').value;let list=[...monthTx()].filter(t=>(typ==='all'||t.type===typ)&&[t.description,t.category,t.accountId].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('txnRows').innerHTML=list.map(t=>`<tr><td>${esc(t.date)}</td><td><strong>${esc(t.description)}</strong>${t.notes?`<div class="muted">${esc(t.notes)}</div>`:''}</td><td>${esc(t.category)}</td><td>${esc(state.accounts.find(a=>a.id===t.accountId)?.name||'Account')}</td><td><span class="pill">${t.type}</span></td><td style="text-align:right" class="${t.type==='income'?'green':''}">${t.type==='income'?'+':'−'}${money(t.amount)}</td><td><button class="linkbtn" onclick="editTxn('${t.id}')">Edit</button><button class="linkbtn red" onclick="deleteTxn('${t.id}')">Delete</button></td></tr>`).join('');document.getElementById('txnEmpty').classList.toggle('hidden',!!list.length)}
+window.editTxn=id=>openTxn(state.transactions.find(t=>t.id===id));window.deleteTxn=deleteTxn;
+function renderBudgets(){let b=state.budgets.filter(x=>x.month===selectedMonth);let spent={};monthTx().filter(t=>t.type==='expense').forEach(t=>spent[t.category]=(spent[t.category]||0)+Number(t.amount));document.getElementById('budgetList').innerHTML=b.length?b.map(x=>{let s=spent[x.category]||0,p=x.amount?s/x.amount*100:0;return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="section-head"><div><strong>${esc(x.category)}</strong><div class="section-sub">${money(s)} spent of ${money(x.amount)}</div></div><div><strong class="${p>100?'red':'green'}">${p.toFixed(0)}%</strong> <button class="linkbtn red" onclick="removeBudget('${x.id}')">Remove</button></div></div><div class="track" style="height:9px"><div class="fill" style="width:${Math.min(p,100)}%;background:${p>100?'#c55353':'#4b9b83'}"></div></div>${p>100?`<div class="section-sub red">Over budget by ${money(s-x.amount)}</div>`:''}</div>`}).join(''):'<div class="empty">No budgets set for this month. Create a category budget to get started.</div>'}
+window.removeBudget=id=>{state.budgets=state.budgets.filter(x=>x.id!==id);save()};
+function renderGoals(){document.getElementById('goalList').innerHTML=state.goals.length?state.goals.map(g=>{let p=g.target?g.saved/g.target*100:0;return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="section-head"><div><strong>${esc(g.name)}</strong><div class="section-sub">Target ${money(g.target)} · Saved ${money(g.saved)}</div></div><strong class="green">${p.toFixed(0)}%</strong></div><div class="track"><div class="fill" style="width:${Math.min(p,100)}%"></div></div><div class="section-sub" style="margin-top:6px">Target date: ${esc(g.date||'Not set')} <button class="linkbtn red" onclick="removeGoal('${g.id}')">Remove</button></div></div>`}).join(''):'<div class="empty">No savings goals yet. Add a goal to start tracking progress.</div>'}
+window.removeGoal=id=>{state.goals=state.goals.filter(x=>x.id!==id);save()};
+function renderAccounts(){document.getElementById('accountList').innerHTML=state.accounts.map(a=>`<div class="tx"><div class="txicon">▤</div><div><div class="txname">${esc(a.name)}</div><div class="txmeta">${esc(a.type)}</div></div><button class="linkbtn red" onclick="removeAccount('${a.id}')">Remove</button></div>`).join('')}
+window.removeAccount=id=>{if(state.accounts.length<=1)return alert('Keep at least one account.');if(state.transactions.some(t=>t.accountId===id))return alert('This account has transactions. Reassign or delete them first.');if(confirm('Remove this account?')){state.accounts=state.accounts.filter(a=>a.id!==id);save()}};
+function renderFlow(){let arr=[];let [y,m]=selectedMonth.split('-').map(Number);for(let i=5;i>=0;i--){let d=new Date(y,m-1-i,1),key=d.toISOString().slice(0,7),list=state.transactions.filter(t=>t.date.slice(0,7)===key);arr.push({label:d.toLocaleDateString('en-IN',{month:'short'}),income:sum(list.filter(t=>t.type==='income')),expense:sum(list.filter(t=>t.type==='expense'))})}let max=Math.max(1,...arr.flatMap(x=>[x.income,x.expense]));document.getElementById('flowChart').innerHTML=`<div style="display:flex;gap:14px;font-size:11px;color:var(--muted);margin-bottom:12px"><span><b style="color:#147d64">●</b> Income</span><span><b style="color:#d6a15b">●</b> Expenses</span></div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:130px">${arr.map(x=>`<div style="display:flex;gap:4px;align-items:end;justify-content:center;height:100%;border-bottom:1px solid var(--line);position:relative"><div title="Income ${money(x.income)}" style="height:${Math.max(x.income?3:0,x.income/max*100)}%;width:13px;background:#4b9b83;border-radius:4px 4px 0 0"></div><div title="Expenses ${money(x.expense)}" style="height:${Math.max(x.expense?3:0,x.expense/max*100)}%;width:13px;background:#d6a15b;border-radius:4px 4px 0 0"></div><span style="position:absolute;bottom:-20px;font-size:10px;color:var(--muted)">${x.label}</span></div>`).join('')}</div><div style="height:22px"></div>`}
+function simpleModal(title,fields,submit){document.getElementById('simpleTitle').textContent=title;document.getElementById('simpleFields').innerHTML=fields;document.getElementById('simpleBack').classList.remove('hidden');document.getElementById('simpleForm').onsubmit=e=>{e.preventDefault();submit(new FormData(e.target));document.getElementById('simpleBack').classList.add('hidden');e.target.reset();save()}}
+function field(name,label,type='text',extra=''){return `<div class="field ${extra}"><label>${label}</label><input name="${name}" type="${type}" ${type==='number'?'min="0" step="0.01"':''} required></div>`}
+document.getElementById('addBudget').onclick=()=>simpleModal('Set category budget',`<div class="field full"><label>Category</label><select name="category">${cats.expense.map(c=>`<option>${c}</option>`).join('')}</select></div>${field('amount','Monthly limit (₹)','number')}`,f=>{state.budgets=state.budgets.filter(x=>!(x.month===selectedMonth&&x.category===f.get('category')));state.budgets.push({id:crypto.randomUUID(),month:selectedMonth,category:f.get('category'),amount:Number(f.get('amount'))})});
+document.getElementById('addGoal').onclick=()=>simpleModal('Add savings goal',`${field('name','Goal name')}${field('target','Target amount (₹)','number')}${field('saved','Already saved (₹)','number')}${field('date','Target date','date')}`,f=>state.goals.push({id:crypto.randomUUID(),name:f.get('name'),target:Number(f.get('target')),saved:Number(f.get('saved')),date:f.get('date')}));
+document.getElementById('addAccount').onclick=()=>simpleModal('Add account',`${field('name','Account name')}<div class="field"><label>Account type</label><select name="type"><option>Bank account</option><option>Savings account</option><option>Cash</option><option>Credit card</option><option>Investment account</option></select></div>`,f=>state.accounts.push({id:crypto.randomUUID(),name:f.get('name'),type:f.get('type')}));
+['closeSimple','cancelSimple'].forEach(id=>document.getElementById(id).onclick=()=>document.getElementById('simpleBack').classList.add('hidden'));
+document.getElementById('searchTxn').oninput=renderTable;document.getElementById('typeFilter').onchange=renderTable;
+
+function planForMonth(){if(!state.monthlyPlans[selectedMonth]){let keys=Object.keys(state.monthlyPlans).filter(k=>k<selectedMonth).sort();let previous=keys[keys.length-1];state.monthlyPlans[selectedMonth]={salary:previous?Number(state.monthlyPlans[previous].salary||0):0,savingsTarget:previous?Number(state.monthlyPlans[previous].savingsTarget||0):0,reserved:{},paid:{}};}let p=state.monthlyPlans[selectedMonth];p.reserved=p.reserved||{};p.paid=p.paid||{};return p}
+function cardOutstanding(id){let card=state.cards.find(c=>c.id===id);if(!card)return 0;let purchases=state.transactions.filter(t=>t.cardId===id&&t.type==='expense').reduce((s,t)=>s+Number(t.amount),0);return Math.max(0,Number(card.openingOutstanding||0)+purchases-Number(card.payments||0))}
+function monthDays(){let [y,m]=selectedMonth.split('-').map(Number);return new Date(y,m,0).getDate()}
+function monthPlanNumbers(){let p=planForMonth(),fixed=state.fixedExpenses.reduce((s,f)=>s+(p.reserved[f.id]?Number(f.amount):0),0),salary=Number(p.salary||0),target=Number(p.savingsTarget||0),spent=monthTx().filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount),0),available=salary-fixed-target,remaining=Math.max(0,available-spent),[y,m]=selectedMonth.split('-').map(Number),isCurrent=selectedMonth===monthNow(),todayNum=isCurrent?new Date().getDate():1,daysLeft=isCurrent?Math.max(1,monthDays()-todayNum+1):monthDays(),revisedDaily=remaining/daysLeft,baseDaily=Math.max(0,available/monthDays());return {p,fixed,salary,target,spent,available,remaining,daysLeft,revisedDaily,baseDaily}}
+function renderMonthly(){let n=monthPlanNumbers(),p=n.p;document.getElementById('planSalary').textContent=money(n.salary);document.getElementById('planReserved').textContent=money(n.fixed);document.getElementById('planSavings').textContent=money(n.target);document.getElementById('salaryInput').value=n.salary||'';document.getElementById('savingsTargetInput').value=n.target||'';document.getElementById('planAvailable').textContent=money(n.available);document.getElementById('planDailyText').textContent=`After recorded spending of ${money(n.spent)}, ${money(n.remaining)} remains across ${n.daysLeft} day(s). Revised allowance: ${money(n.revisedDaily)} per day.`;document.getElementById('fixedList').innerHTML=state.fixedExpenses.length?state.fixedExpenses.map(f=>`<div class="checkrow"><input type="checkbox" ${p.reserved[f.id]?'checked':''} onchange="toggleReserve('${f.id}',this.checked)"><div class="grow"><strong>${esc(f.name)}</strong><div class="section-sub">${money(f.amount)} · ${p.paid[f.id]?'Paid':'Not marked paid'}</div></div><label class="section-sub"><input type="checkbox" ${p.paid[f.id]?'checked':''} onchange="togglePaid('${f.id}',this.checked)" style="width:auto"> Paid</label><button class="linkbtn red" onclick="removeFixed('${f.id}')">Remove</button></div>`).join(''):'<div class="empty">Add rent, EMIs, subscriptions and other recurring expenses.</div>'}
+window.toggleReserve=(id,v)=>{planForMonth().reserved[id]=v;save()};window.togglePaid=(id,v)=>{let p=planForMonth();p.paid[id]=v;if(v)p.reserved[id]=true;save()};window.removeFixed=id=>{if(confirm('Remove this fixed expense from your template?')){state.fixedExpenses=state.fixedExpenses.filter(x=>x.id!==id);Object.values(state.monthlyPlans).forEach(p=>{delete p.reserved?.[id];delete p.paid?.[id]});save()}};
+function renderDaily(){let n=monthPlanNumbers(),list=monthTx().filter(t=>t.type==='expense').sort((a,b)=>b.date.localeCompare(a.date)),todaySpend=list.filter(t=>t.date===today()).reduce((s,t)=>s+Number(t.amount),0),variance=todaySpend-n.baseDaily;document.getElementById('todaySpent').textContent=money(todaySpend);document.getElementById('todayBudget').textContent=money(n.baseDaily);let v=document.getElementById('todayVariance');v.textContent=(variance>0?'+':'')+money(variance);v.className=variance>0?'red':'green';document.getElementById('revisedDaily').textContent=money(n.revisedDaily);document.getElementById('dailyExplanation').textContent=`${money(n.remaining)} remains after recorded expenses and reserved commitments, spread across ${n.daysLeft} day(s).`;document.getElementById('dailyList').innerHTML=list.length?list.map(t=>`<div class="tx"><div class="txicon">${icons[t.category]||'•'}</div><div><div class="txname">${esc(t.description)}</div><div class="txmeta">${esc(t.date)} · ${esc(t.category)}</div></div><div class="txamount">${money(t.amount)}</div></div>`).join(''):'<div class="empty">No daily expenses yet. Add your first expense.</div>'}
+function renderCards(){document.getElementById('cardList').innerHTML=state.cards.length?state.cards.map(c=>`<div class="card" style="margin:12px 0;box-shadow:none"><div class="section-head"><div><strong>${esc(c.name)}</strong><div class="section-sub">${esc(c.bank||'')} · Limit ${money(c.limit||0)}</div></div><strong>${money(cardOutstanding(c.id))}</strong></div><div class="section-sub">Outstanding · Available credit ${money(Math.max(0,Number(c.limit||0)-cardOutstanding(c.id)))}</div><div class="section-sub">Statement date: ${esc(c.statementDate||'—')} · Due date: ${esc(c.dueDate||'—')}</div><div class="toolbar" style="margin-top:10px"><button class="btn small" onclick="recordCardPayment('${c.id}')">Record bill payment</button><button class="btn small danger" onclick="removeCard('${c.id}')">Remove card</button></div></div>`).join(''):'<div class="empty">No cards added. Add your first credit card to track its outstanding balance.</div>'}
+window.recordCardPayment=id=>{let c=state.cards.find(x=>x.id===id),amount=prompt('Enter bill payment amount for '+c.name+' (₹):');if(amount===null)return;let n=Number(amount);if(!(n>0))return alert('Enter a valid amount.');c.payments=Number(c.payments||0)+n;save()};window.removeCard=id=>{if(state.transactions.some(t=>t.cardId===id))return alert('This card has linked transactions. Keep it for history.');if(confirm('Remove this card?')){state.cards=state.cards.filter(c=>c.id!==id);save()}};
+function renderLoans(){let total=state.loans.reduce((s,l)=>s+Number(l.outstanding||0),0),emi=state.loans.reduce((s,l)=>s+Number(l.emi||0),0);document.getElementById('loanPending').textContent=money(total);document.getElementById('loanEmiTotal').textContent=money(emi);document.getElementById('loanCount').textContent=state.loans.length;document.getElementById('loanList').innerHTML=state.loans.length?state.loans.map(l=>`<div class="card" style="margin:12px 0;box-shadow:none"><div class="section-head"><div><strong>${esc(l.name)}</strong><div class="section-sub">${esc(l.lender||'')}</div></div><strong>${money(l.outstanding)}</strong></div><div class="section-sub">Pending principal · EMI ${money(l.emi)} · Interest ${Number(l.rate||0)}% · ${Number(l.remainingMonths||0)} instalments remaining</div><div class="section-sub">Next EMI: ${esc(l.nextDate||'—')}</div><div class="toolbar" style="margin-top:10px"><button class="btn small" onclick="recordLoanRepayment('${l.id}')">Record repayment</button><button class="btn small danger" onclick="removeLoan('${l.id}')">Remove loan</button></div></div>`).join(''):'<div class="empty">No loans added yet.</div>'}
+window.recordLoanRepayment=id=>{let l=state.loans.find(x=>x.id===id),amount=prompt('Enter principal repaid for '+l.name+' (₹):');if(amount===null)return;let n=Number(amount);if(!(n>0)||n>Number(l.outstanding))return alert('Enter a valid principal amount not exceeding the outstanding balance.');l.outstanding=Number(l.outstanding)-n;save()};window.removeLoan=id=>{if(confirm('Remove this loan?')){state.loans=state.loans.filter(l=>l.id!==id);save()}};
+document.getElementById('salaryForm').onsubmit=e=>{e.preventDefault();let amount=Number(document.getElementById('salaryInput').value);planForMonth().salary=amount;let sid='salary-'+selectedMonth,existing=state.transactions.find(t=>t.id===sid);let salaryTx={id:sid,type:'income',amount,description:'Monthly salary',category:'Salary',date:selectedMonth+'-01',accountId:state.accounts[0]?.id||'cash',method:'Bank transfer',notes:'Automatically created from Monthly plan'};if(existing)state.transactions=state.transactions.map(t=>t.id===sid?salaryTx:t);else if(amount>0)state.transactions.push(salaryTx);save()};
+document.getElementById('savingsTargetForm').onsubmit=e=>{e.preventDefault();planForMonth().savingsTarget=Number(document.getElementById('savingsTargetInput').value);save()};
+document.getElementById('addFixed').onclick=()=>simpleModal('Add fixed expense',`${field('name','Expense name')}${field('amount','Amount (₹)','number')}`,f=>state.fixedExpenses.push({id:crypto.randomUUID(),name:f.get('name'),amount:Number(f.get('amount'))}));
+document.getElementById('addCard').onclick=()=>simpleModal('Add credit card',`${field('name','Card name')}${field('bank','Bank')}${field('limit','Credit limit (₹)','number')}${field('openingOutstanding','Current outstanding (₹)','number')}<div class="field"><label>Statement date (day of month)</label><input name="statementDate" type="number" min="1" max="31"></div><div class="field"><label>Payment due date (day of month)</label><input name="dueDate" type="number" min="1" max="31"></div>`,f=>state.cards.push({id:crypto.randomUUID(),name:f.get('name'),bank:f.get('bank'),limit:Number(f.get('limit')),openingOutstanding:Number(f.get('openingOutstanding')),statementDate:f.get('statementDate'),dueDate:f.get('dueDate'),payments:0}));
+document.getElementById('addLoan').onclick=()=>simpleModal('Add loan',`${field('name','Loan name')}${field('lender','Lender')}${field('outstanding','Current outstanding principal (₹)','number')}${field('emi','Monthly EMI (₹)','number')}${field('rate','Interest rate (%)','number')}<div class="field"><label>Remaining instalments</label><input name="remainingMonths" type="number" min="0"></div><div class="field"><label>Next EMI date</label><input name="nextDate" type="date"></div>`,f=>state.loans.push({id:crypto.randomUUID(),name:f.get('name'),lender:f.get('lender'),outstanding:Number(f.get('outstanding')),emi:Number(f.get('emi')),rate:Number(f.get('rate')||0),remainingMonths:Number(f.get('remainingMonths')||0),nextDate:f.get('nextDate')}));
+document.getElementById('addDaily').onclick=()=>{openTxn();document.getElementById('txnType').value='expense';fillCats('expense');document.getElementById('txnDesc').focus()};
+
+// Download helper for encrypted backup export.
+function download(filename, content, mimeType='application/octet-stream'){
+ const blob=new Blob([content],{type:mimeType});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement('a');
+ link.href=url;
+ link.download=filename;
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.getElementById('exportCsv').onclick=async()=>{try{await saveQueue;const backup=localStorage.getItem(KEY);if(!backup)throw new Error('No encrypted data is available yet.');download('mymoney-encrypted-backup.json',backup,'application/json')}catch(e){alert(e.message||'Backup failed.')}};
+document.getElementById('importCsv').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{await saveQueue;const envelope=JSON.parse(await file.text());const pass=prompt('Enter the passphrase used for this encrypted backup:');if(pass===null)return;const opened=await decryptEnvelope(envelope,pass);if(!confirm('Restore this backup? It will replace the current MyMoney records on this device.'))return;cryptoKey=opened.key;state=normalizeState(opened.data);window.__mymoneySalt=envelope.salt;localStorage.setItem(KEY,JSON.stringify(envelope));activateApp();alert('Encrypted backup restored.')}catch(err){alert('Backup could not be restored. Check the file and passphrase.')}finally{e.target.value=''}};
+initializeSecurity();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
