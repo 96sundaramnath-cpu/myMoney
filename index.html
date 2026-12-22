@@ -33,8 +33,12 @@ main{padding:28px clamp(18px,3.2vw,48px);max-width:1500px;width:100%;margin:auto
     <label class="security-show"><input id="showSecurityPassword" type="checkbox"> Show password</label>
     <div id="confirmWrap"><label for="securityConfirm">Confirm passphrase</label><input id="securityConfirm" type="password" autocomplete="new-password" minlength="12" placeholder="Enter it again"></div>
     <div class="security-error" id="securityError" role="alert"></div>
-    <button class="btn primary" id="securitySubmit" type="submit" style="width:100%">Encrypt and open MyMoney</button>
-    <p style="font-size:11px;margin-top:14px">If you forget your passphrase, your encrypted records cannot be recovered. Keep an encrypted backup somewhere safe.</p>
+    <button class="btn primary" id="securitySubmit" type="submit" style="width:100%">Create account</button>
+    <button class="btn ghost" id="securityRestoreButton" type="button" style="width:100%;margin-top:10px">Restore encrypted backup</button>
+    <button class="btn ghost" id="forgotPassphraseButton" type="button" style="width:100%;margin-top:10px">Forgot passphrase?</button>
+    <div id="forgotPassphraseHelp" class="notice hidden" role="status">MyMoney cannot reset or recover a forgotten passphrase because your records are encrypted. If you have an encrypted backup and remember the passphrase used for that backup, choose “Restore encrypted backup”. Without the correct passphrase, the backup cannot be decrypted. Your existing data has not been deleted.</div>
+    <input id="securityRestoreFile" type="file" accept="application/json,.json" class="hidden">
+    <p style="font-size:11px;margin-top:14px">Your records stay encrypted on this device. Keep your passphrase and an encrypted backup somewhere safe.</p>
   </form>
 </div>
 <div class="app" id="appShell" style="display:none">
@@ -156,8 +160,8 @@ function showSecurity(mode,message=''){
  const pass=document.getElementById('securityPass');
  const confirmPass=document.getElementById('securityConfirm');
  const submit=document.getElementById('securitySubmit');
- document.getElementById('securityTitle').textContent=setup?'Protect your money data':'Unlock MyMoney';
- document.getElementById('securityDescription').textContent=setup?'Create a strong passphrase. Your financial records will be encrypted on this device and will not be sent to a server.':'Enter your passphrase to decrypt your records on this device.';
+ document.getElementById('securityTitle').textContent=setup?'Set up MyMoney':'Welcome back';
+ document.getElementById('securityDescription').textContent=setup?'Create a passphrase to encrypt your financial records on this device.':'Sign in with your passphrase to access your encrypted financial records on this device.';
  document.getElementById('securityPassLabel').textContent=setup?'Create passphrase':'Passphrase';
  pass.autocomplete=setup?'new-password':'current-password';
  pass.type='password';
@@ -165,9 +169,10 @@ function showSecurity(mode,message=''){
  confirmPass.required=setup;
  document.getElementById('showSecurityPassword').checked=false;
  document.getElementById('confirmWrap').classList.toggle('hidden',!setup);
- submit.textContent=setup?'Encrypt and open MyMoney':'Unlock';
+ submit.textContent=setup?'Create account':'Sign in';
  submit.disabled=false;
  document.getElementById('securityError').textContent=message;
+ document.getElementById('forgotPassphraseHelp').classList.add('hidden');
  pass.value='';
  confirmPass.value='';
  document.getElementById('securityForm').dataset.mode=mode;
@@ -194,6 +199,34 @@ document.getElementById('showSecurityPassword').onchange=e=>{
  document.getElementById('securityPass').type=type;
  document.getElementById('securityConfirm').type=type;
 };
+document.getElementById('forgotPassphraseButton').onclick=()=>{
+ const help=document.getElementById('forgotPassphraseHelp');
+ help.classList.toggle('hidden');
+ if(!help.classList.contains('hidden')) help.scrollIntoView({block:'nearest',behavior:'smooth'});
+};
+document.getElementById('securityRestoreButton').onclick=()=>{
+ const pass=document.getElementById('securityPass').value;
+ const err=document.getElementById('securityError');
+ if(pass.length<12){err.textContent='Enter the passphrase used for your encrypted backup first.';document.getElementById('securityPass').focus();return}
+ document.getElementById('securityRestoreFile').click();
+};
+document.getElementById('securityRestoreFile').onchange=async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ const err=document.getElementById('securityError');const btn=document.getElementById('securityRestoreButton');
+ const pass=document.getElementById('securityPass').value;
+ try{
+  btn.disabled=true;btn.textContent='Restoring…';err.textContent='';
+  const envelope=JSON.parse(await file.text());
+  const opened=await decryptEnvelope(envelope,pass);
+  const existing=localStorage.getItem(KEY);
+  if(existing&&!confirm('Restore this backup and replace the records currently stored in this Home Screen app?'))return;
+  await saveQueue;
+  cryptoKey=opened.key;state=normalizeState(opened.data);window.__mymoneySalt=envelope.salt;
+  localStorage.setItem(KEY,JSON.stringify(envelope));
+  activateApp();alert('Backup restored successfully. Your saved expenses are now available in MyMoney.');
+ }catch(ex){err.textContent=ex&&ex.name==='OperationError'?'That passphrase does not match this backup. Please try again.':'Could not restore this backup. Check that you selected the MyMoney encrypted backup file.';}
+ finally{btn.disabled=false;btn.textContent='Restore encrypted backup';e.target.value='';}
+};
 document.getElementById('securityForm').onsubmit=async e=>{
  e.preventDefault();
  const pass=document.getElementById('securityPass').value;
@@ -204,7 +237,7 @@ document.getElementById('securityForm').onsubmit=async e=>{
  if(pass.length<12){err.textContent='Use at least 12 characters.';return}
  if(mode==='setup'&&pass!==document.getElementById('securityConfirm').value){err.textContent='The passphrases do not match.';return}
  btn.disabled=true;
- btn.textContent=mode==='setup'?'Encrypting…':'Unlocking…';
+ btn.textContent=mode==='setup'?'Creating account…':'Signing in…';
  try{
   if(mode==='setup'){
    const salt=crypto.getRandomValues(new Uint8Array(16));
@@ -232,7 +265,7 @@ document.getElementById('securityForm').onsubmit=async e=>{
   err.textContent=ex.name==='OperationError'||ex.message==='The operation failed for an operation-specific reason'?'Incorrect passphrase or damaged data.':(ex.message||'Could not unlock MyMoney.');
  }finally{
   btn.disabled=false;
-  btn.textContent=mode==='setup'?'Encrypt and open MyMoney':'Unlock';
+  btn.textContent=mode==='setup'?'Create account':'Sign in';
  }
 };
 document.getElementById('lockApp').onclick=lockApp;['pointerdown','keydown','touchstart'].forEach(evt=>document.addEventListener(evt,touchActivity,{passive:true}));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cryptoKey){if(Date.now()-lastActivity>=1800000)lockApp();else touchActivity()}});
